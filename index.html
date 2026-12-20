@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotify Float</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #09090d;
+  color: white;
+  font-family: system-ui, sans-serif;
+}
+main {
+  width: min(340px, calc(100% - 48px));
+  padding: 28px;
+  border: 1px solid #ffffff20;
+  border-radius: 24px;
+  background: #17171dcc;
+  text-align: center;
+}
+h1 { color: #1ed760; }
+</style>
+</head>
+<body>
+<main>
+<h1>Spotify Float</h1>
+<p id="status">Authentication callback is ready.</p>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const error = params.get("error");
+const code = params.get("code");
+const state = params.get("state");
+
+if (error) {
+  document.getElementById("status").textContent =
+    "Spotify sign-in was not completed: " + error;
+} else if (code && state) {
+  document.getElementById("status").textContent =
+    "Spotify authorization received. Return to Spotify Float.";
+  // The plugin will validate state and exchange the code using PKCE.
+} else {
+  document.getElementById("status").textContent =
+    "Ready to receive Spotify authorization.";
+}
+</script>
+</body>
+</html>
